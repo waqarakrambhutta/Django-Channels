@@ -2,3 +2,4 @@ Django>=5.0,<5.1
 channels[daphne]
 channels[types]
 channels_redis
+selenium
