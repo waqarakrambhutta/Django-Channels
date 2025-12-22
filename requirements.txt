@@ -3,3 +3,4 @@ channels[daphne]
 channels[types]
 channels_redis
 selenium
+requests

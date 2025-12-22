@@ -1,0 +1,111 @@
+{% extends 'chat/base.html' %} {% block title %}Lobby - Matte Chat{% endblock %}
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto">
+  <div
+    style="
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    "
+  >
+    <h2 style="margin: 0; font-weight: 600">ACTIVE CHANNEL</h2>
+    <div style="font-size: 0.8rem; color: var(--text-secondary)">
+      {{ recent_users|length }} users detected
+    </div>
+  </div>
+
+  <div class="card" style="padding: 1rem">
+    <div
+      style="
+        margin-bottom: 1rem;
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        padding: 0.5rem 1rem;
+        border-bottom: 1px solid var(--border-gray);
+      "
+    >
+      RECENT PARTICIPANTS
+    </div>
+    {% for user in recent_users %} {% if user != nickname %}
+    <a
+      href="{% url 'chat_room' user %}"
+      style="
+        display: flex;
+        align-items: center;
+        padding: 1rem;
+        text-decoration: none;
+        border-radius: 6px;
+        transition: background 0.2s;
+      "
+      onmouseover="this.style.background='#252525'"
+      onmouseout="this.style.background='transparent'"
+    >
+      <div
+        style="
+          width: 40px;
+          height: 40px;
+          border-radius: 4px;
+          background: #333;
+          margin-right: 1rem;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+          color: #fff;
+        "
+      >
+        {{ user|slice:":1"|upper }}
+      </div>
+      <div>
+        <div style="font-weight: 500; color: white">{{ user }}</div>
+        <div style="font-size: 0.8rem; color: var(--text-secondary)">
+          Direct Message
+        </div>
+      </div>
+    </a>
+    {% endif %} {% empty %}
+    <p
+      style="
+        text-align: center;
+        padding: 2rem;
+        color: var(--text-secondary);
+        font-size: 0.9rem;
+      "
+    >
+      No other users found. Share your link to start chatting.
+    </p>
+    {% endfor %}
+  </div>
+
+  <div style="margin-top: 3rem; text-align: center">
+    <p
+      style="
+        color: var(--text-secondary);
+        font-size: 0.85rem;
+        margin-bottom: 1.5rem;
+      "
+    >
+      WANT TO CHAT WITH SOMEONE SPECIFIC?
+    </p>
+    <div style="display: flex; gap: 0.5rem; justify-content: center">
+      <input
+        type="text"
+        id="target-nickname"
+        placeholder="Enter nickname..."
+        style="width: 200px; margin-top: 0; padding: 0.6rem"
+      />
+      <button class="btn" onclick="goToChat()">OPEN CHANNEL</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  function goToChat() {
+    const nick = document.getElementById("target-nickname").value;
+    if (nick) {
+      window.location.href = `/chat/${nick}/`;
+    }
+  }
+</script>
+{% endblock %}

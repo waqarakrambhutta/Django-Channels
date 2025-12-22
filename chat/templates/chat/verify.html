@@ -1,0 +1,14 @@
+{% extends 'chat/base.html' %} {% block title %}Verify Account - DJ-CHANNELS{%
+endblock %} {% block content %}
+<div style="max-width: 400px; margin: 4rem auto">
+  <div class="card" style="text-align: center">
+    <h2 class="neon-text" style="font-family: 'Orbitron', sans-serif">
+      ACTIVATION
+    </h2>
+    <p>Processing your account activation...</p>
+    <a href="{% url 'login' %}" class="btn" style="margin-top: 2rem"
+      >GO TO LOGIN</a
+    >
+  </div>
+</div>
+{% endblock %}

@@ -143,3 +143,6 @@ CHANNEL_LAYERS = {
     },
 }
 
+# Email settings for development (kept for reference, but not used now)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+

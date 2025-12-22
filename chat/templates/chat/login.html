@@ -1,0 +1,26 @@
+{% extends 'chat/base.html' %}
+
+{% block title %}Login - DJ-CHANNELS{% endblock %}
+
+{% block content %}
+<div style="max-width: 400px; margin: 4rem auto;">
+    <div class="card">
+        <h2 class="neon-text" style="font-family: 'Orbitron', sans-serif; text-align: center;">LOGIN</h2>
+        <form method="post">
+            {% csrf_token %}
+            <div style="margin-bottom: 1.5rem;">
+                <label for="username">Username</label>
+                <input type="text" name="username" id="username" required>
+            </div>
+            <div style="margin-bottom: 2rem;">
+                <label for="password">Password</label>
+                <input type="password" name="password" id="password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">ACCESS SYSTEM</button>
+        </form>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem;">
+            No access? <a href="{% url 'signup' %}" class="neon-text">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
