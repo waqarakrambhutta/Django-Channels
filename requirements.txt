@@ -4,3 +4,4 @@ channels[types]
 channels_redis
 selenium
 djangorestframework
+django-cors-headers
